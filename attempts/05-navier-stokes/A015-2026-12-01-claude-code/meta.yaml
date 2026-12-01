@@ -1,0 +1,89 @@
+# attempt meta — follows schemas/attempt-meta.schema.yaml.
+# scripts/new-attempt.sh fills in id/problem/date/model automatically.
+id: A015
+problem: 05-navier-stokes
+date: "2026-12-01"
+model: claude-code
+strategy: |
+  Parallel (β) track opened by the 2026-12-01 maintainer decision. Target:
+  internal (B), unforced finite-time blowup on ℝ³ (implies official CMI (C)).
+  P01 panel, then P02 against B-004. Hypothesis: the state u(t₀) of OpenAI's
+  forced blowup (2026) is admissible unforced data, so internal (B) reduces
+  to stability of that blowup under removal of a force that is relatively
+  O(τ^{3/2+h}) near the singularity. Deliver the reduction, a quantitative
+  go/no-go criterion, a lemma graph with gaps, and the logical shape in
+  Ledger/Statements/NavierStokes.lean. Out of scope: proving stability.
+duration_minutes: 90
+outcome: partial-insight
+verification_status:
+  L1: pass
+  L2: n/a
+  L3: n/a
+  L4: n/a
+  L5: n/a
+  L6: n/a
+  L7: n/a
+key_insights:
+  - "Reduction: u(t₀) of the OpenAI forced solution is admissible unforced data, so internal (B) follows from non-smoothness (stability) of the unforced flow from that one state."
+  - "Near the singularity the removed force is relatively O(τ^{3/2+h}), with a further τ^{1/2} per self-similar derivative."
+  - "Go/no-go: linearized growth τ^{-c*} must satisfy c* < 3/2 + h modulo finitely many modulation directions; the mechanism's own amplification makes c* the decisive unknown (gap G_β_2, lethal-if-unresolved)."
+  - "No known no-go theorem (axisymmetric Type I exclusion, ESS/Seregin, Tao 2016) excludes the unforced version; the Euler-plus-small-viscosity shortcut fails because Re_r = O(1)."
+  - "(α) and (β) are mutually exclusive (Lean: not_cmiA_and_internalB), so the parallel tracks are a hedge."
+claims:
+  - id: A015-K1
+    kind: proposition
+    status: shape-formalized
+    formalizability: needs-infrastructure
+    statement: "For t₀ < 1 the state u(t₀) of OpenAI's forced blowup is admissible unforced data, so internal (B) follows if the unforced flow from u(t₀) is not globally smooth."
+    formal_target: "Ledger.Statements.NavierStokes.internalB_of_stableFromState"
+  - id: A015-K2
+    kind: finding
+    status: unformalized
+    formalizability: needs-infrastructure
+    statement: "Near the singularity the force of the OpenAI construction is relatively O(τ^{3/2+h}) against the momentum terms, and each self-similar spatial derivative gains a further factor τ^{1/2}."
+  - id: A015-K3
+    kind: open-question
+    status: shape-formalized
+    formalizability: needs-infrastructure
+    statement: "G_β_2 (lethal-if-unresolved): is the OpenAI blowup stable, in a self-similar pulse-adapted norm and modulo finitely many modulation directions, with linearized growth exponent c* < 3/2 + h?"
+    formal_target: "Ledger.Statements.NavierStokes.StableFromState"
+  - id: A015-K4
+    kind: finding
+    status: unformalized
+    formalizability: needs-infrastructure
+    statement: "No known no-go theorem — axisymmetric no-swirl regularity, axisymmetric Type I exclusion (CSTY 2008, KNSS 2009), ESS/Seregin L³ blowup, Tao's averaged-NSE barrier — excludes an unforced version of the OpenAI template."
+  - id: A015-K5
+    kind: finding
+    status: unformalized
+    formalizability: needs-infrastructure
+    statement: "Unforced Euler blowup does not transfer to NSE by vanishing viscosity for this template, because its radial Reynolds number stays O(1)."
+  - id: A015-K6
+    kind: proposition
+    status: proved
+    formalizability: needs-infrastructure
+    statement: "CMI (A) and internal (B) are mutually exclusive, so at most one of the (α) and (β) tracks can succeed."
+    formal_target: "Ledger.Statements.NavierStokes.not_cmiA_and_internalB"
+follow_ups:
+  - "β numerical falsifier: evolve from u(t₀) with and without f at moderate ν; estimate c* from below (B-004 used as falsifier)."
+  - "G_β_2 literature pass: linear stability of swirling anisotropic vortex columns in self-similar variables; is the growth-exponent spectrum bounded?"
+  - "Track the announced Buckmaster–Alpöge hypo-dissipative NS blowup as an intermediate rung."
+references:
+  - kind: attempt
+    ref: "attempts/05-navier-stokes/A014-2026-12-01-claude-code/"
+  - kind: bridge
+    ref: "bridges/B-004-cfd-pde-rigorous-turbulence-closure.md"
+  - kind: web
+    ref: "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+  - kind: web
+    ref: "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf"
+  - kind: web
+    ref: "https://cims.nyu.edu/~tristanb/statement.pdf"
+  - kind: paper
+    ref: "Chen, Strain, Tsai, Yau, Lower bound on the blow-up rate of the axisymmetric Navier-Stokes equations, IMRN (2008)."
+  - kind: paper
+    ref: "Koch, Nadirashvili, Seregin, Šverák, Liouville theorems for the Navier-Stokes equations and applications, Acta Math. 203 (2009) 83-105."
+  - kind: paper
+    ref: "Merle, Raphaël, Rodnianski, Szeftel, On the implosion of a compressible fluid I-II, Ann. of Math. 196 (2022)."
+  - kind: paper
+    ref: "Tao, Finite time blowup for an averaged three-dimensional Navier-Stokes equation, JAMS 29 (2016) 601-674."
+novel_bridges: []

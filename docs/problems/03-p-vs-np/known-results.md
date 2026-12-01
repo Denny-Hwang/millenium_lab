@@ -106,6 +106,23 @@ references are at the bottom.
   $\mathbf{VBP} \ne \mathbf{VP}$ remains open; partial progress on
   depth-3 lower bounds.
 
+## 10. 2026 AI-assisted results near P vs NP (external, unverified)
+
+**No credible claim resolves P vs NP.** Rumours of "AI proved P = NP"
+(late November 2026) are unsubstantiated. Neighbouring results, all with
+Lean artifacts and none peer reviewed as of 2026-12-01:
+
+- **VP ≠ VNP** (Claude / Anthropic, 2026-11-23) — Valiant's algebraic
+  analogue; a *hardness* result. Does not imply P ≠ NP.
+- **ETH is false** (Claude / Anthropic; OpenAI, 2026-10-26) — faster
+  deterministic k-SAT counting. Does not imply P = NP.
+- **Quasi-polynomial quantum algorithms for low-rank module lattices**
+  (Claude / Anthropic, 2026-11-30) — asymptotic, impractical; unrelated to
+  P vs NP or BQP vs P.
+
+Details, links and caveats: [`../../external-claims/README.md`](../../external-claims/README.md) §3.4. Analysis and critique: [`../../external-claims/p-vs-np-neighbourhood-2026.md`](../../external-claims/p-vs-np-neighbourhood-2026.md).
+
+
 ## References (Canonical Set)
 
 - [Cook 1971] S. A. Cook, "The complexity of theorem proving

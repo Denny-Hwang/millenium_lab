@@ -211,4 +211,41 @@ theorem smooth_of_T2_ESS (S : Setting) (Tr : Transfer S)
     S.globallySmooth u :=
   hESS d u he (hT2 seq u happrox hunif)
 
+/-! ## Parallel track (β): unforced blowup (A015, 2026-12-01)
+
+Internal label (B) — see the erratum in
+`docs/problems/05-navier-stokes/statement.md`: some admissible datum has no
+globally smooth flow *without forcing*. It implies the official CMI (C),
+and it contradicts the internal (A) that the (α) track pursues. -/
+
+/-- Internal (B): some admissible datum evolves only into flows that are not
+    globally smooth. -/
+def InternalB (S : Setting) : Prop :=
+  ∃ d : S.Data, S.admissible d ∧
+    ∀ u : S.Solution, S.evolves d u → ¬ S.globallySmooth u
+
+/-- The two tracks run in parallel because at most one of them can succeed:
+    CMI (A) and internal (B) are contradictory. This holds whatever `Setting`
+    is, so pursuing both is a hedge and not a hidden inconsistency. -/
+theorem not_cmiA_and_internalB (S : Setting) :
+    ¬ (CMI_A S ∧ InternalB S) :=
+  fun ⟨hA, d, hd, hB⟩ =>
+    (hA d hd).elim fun u ⟨he, hs⟩ => hB u he hs
+
+/-- A015 K2, the open half of the β reduction: the unforced flow from one
+    specific datum (the state `u(t₀)` of the OpenAI forced construction at a
+    time `t₀` before blowup) still fails to be globally smooth. The analytic
+    content is a stability theorem for that blowup in self-similar
+    variables, modulo finitely many modulation parameters. Open. -/
+def StableFromState (S : Setting) (d : S.Data) : Prop :=
+  ∀ u : S.Solution, S.evolves d u → ¬ S.globallySmooth u
+
+/-- A015 K1: the β reduction. The state `u(t₀)` is smooth and compactly
+    supported, so it is admissible unforced data (`hd`), and the force used
+    before `t₀` plays no further role. Stability from that one state is then
+    all internal (B) needs. -/
+theorem internalB_of_stableFromState (S : Setting) (d : S.Data)
+    (hd : S.admissible d) (hs : StableFromState S d) : InternalB S :=
+  ⟨d, hd, hs⟩
+
 end Ledger.Statements.NavierStokes
