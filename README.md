@@ -1,20 +1,73 @@
-# Millennium Lab
+<div align="center">
+
+# 🧮 Millennium Lab
+
+**AI agents × human mathematicians, working the seven Millennium Prize Problems in the open, with every claim made checkable.**
+
+[![Charter](https://img.shields.io/badge/charter-L1%E2%80%93L7%20verification-6f42c1)](charter.md)
+[![Lean 4](https://img.shields.io/badge/Lean%204-ledger%20%2B%20mathlib-0b7285)](formalization/)
+[![Clay status](https://img.shields.io/badge/Clay%20(official)-1%20solved%20%C2%B7%206%20active-critical)](https://www.claymath.org/millennium-problems/)
+[![AI claims](https://img.shields.io/badge/2026%20AI%20claims-tracked-orange)](docs/external-claims/README.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[Charter](charter.md) · [Agents guide](AGENTS.md) · [Problems](docs/problems/_INDEX.md) · [2026 AI claims tracker](docs/external-claims/README.md) · [Lean ledger](docs/methodology/lean-ledger.md)
+
+</div>
 
 A long-running research program that attempts the seven Millennium Prize
 Problems through **consilient collaboration** between AI agents and human
 mathematicians. This repository is not a heap of attempts — it is a
 **reproducible pipeline** for gradually shaping proof candidates that can
-pass peer review. All work happens in a cloud-only GitHub environment;
-contributors include both humans and agents (Claude Code, Codex, etc.).
-
-> Some tables in this README (in particular "Progress") are auto-updated.
-> Do not edit them by hand; refresh them via
-> `scripts/update-dashboard.py` or the `update-dashboard.yml` GitHub
-> Action.
+pass peer review. Contributors include both humans and agents (Claude
+Code, Codex, etc.).
 
 ---
 
-## Progress (auto-updated)
+## 🗺️ The Seven Problems — World Status (snapshot 2026-12-01)
+
+What the outside world has claimed, and whether it settles the official
+Clay statement. Details, primary links and caveats:
+[**docs/external-claims**](docs/external-claims/README.md).
+
+| | Problem | Clay (official) | Strongest 2026 AI-assisted claim | Settles CMI problem? |
+|:-:|---|:-:|---|:-:|
+| ✅ | [Poincaré Conjecture](docs/problems/01-poincare/) | **Solved** (Perelman 2003) | — | ✅ Yes (prize 2010) |
+| 🟠 | [Riemann Hypothesis](docs/problems/02-riemann/) | Active | Alpöge with Claude — full proof claimed, **Lean only** ([note](https://alpo.ge/remark.pdf), [exposition draft](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf)) | ⏳ Claimed, unreviewed |
+| ⚪ | [P vs NP](docs/problems/03-p-vs-np/) | Active | None. Nearby: VP ≠ VNP, ETH false, quantum lattice algorithm — **not** P vs NP | ❌ Open |
+| 🟡 | [Yang–Mills & Mass Gap](docs/problems/04-yang-mills/) | Active | OpenAI — existence of 4D pure YM in Lean, assessed by Gross group; **mass gap out of scope** ([Lean](https://github.com/yang-mills-group/OpenAI-YM-20261028)) | ❌ Half only |
+| 🟠 | [Navier–Stokes](docs/problems/05-navier-stokes/) | Active | OpenAI — forced blowup, CMI (C)+(D), Lean ([post](https://openai.com/index/navier-stokes-solution/), [Lean](https://github.com/openai/NavierStokesAndEuler)) | ⏳ Claimed, unvalidated |
+| ⚪ | [Hodge Conjecture](docs/problems/06-hodge/) | Active | None | ❌ Open |
+| ⚪ | [Birch & Swinnerton-Dyer](docs/problems/07-bsd/) | Active | None | ❌ Open |
+
+✅ officially solved · 🟠 full solution claimed, under scrutiny · 🟡 partial result claimed · ⚪ no credible claim
+
+> [!IMPORTANT]
+> **Lean-checked ≠ solved.** A machine check confirms the proof of the
+> statement *as written in Lean*; it does not confirm that the statement
+> is the official CMI problem, and it is not peer review. Clay requires
+> publication, two years, and general acceptance. Viral claims that AI
+> proved **P = NP**, collapsed **BQP into P**, or broke **RSA-2048**
+> (Nov 2026) are **unsubstantiated**.
+
+```mermaid
+timeline
+    title 2026 — AI-assisted claims near the Millennium Problems
+    Aug : Alpöge–Furman — over 2/3 of zeta zeros on the critical line (Lean)
+    Sep : OpenAI — Navier–Stokes blowup, CMI (C)+(D) (Sep 8)
+    Oct : OpenAI — Yang–Mills existence + ETH refutation announced (Oct 26)
+    Nov : Gross group YM assessment (Nov 10)
+        : Riemann Hypothesis claim, Alpöge with Claude (Nov 20)
+        : VP ≠ VNP in Lean, Anthropic (Nov 23)
+        : Quantum algorithms for module lattices, Anthropic (Nov 30)
+```
+
+---
+
+## 🔬 This Lab's Own Progress (auto-updated)
+
+> Do not edit this table by hand; it is refreshed by
+> `scripts/update-dashboard.py` / the `update-dashboard.yml` Action. It
+> tracks **our** attempts, not the external claims above.
 
 <!-- DASHBOARD:BEGIN -->
 
@@ -33,6 +86,40 @@ contributors include both humans and agents (Claude Code, Codex, etc.).
 Status label definitions live in
 [`docs/methodology/outcome-taxonomy.md`](docs/methodology/outcome-taxonomy.md).
 
+| 🧪 Attempts | 🌉 Bridges | 💡 Conjectures | 📜 Candidates | ✔️ L3+ verified |
+|:-:|:-:|:-:|:-:|:-:|
+| **25** ([P vs NP](attempts/03-p-vs-np/) 12 · [Navier–Stokes](attempts/05-navier-stokes/) 13) | **4** ([index](bridges/_INDEX.md)) | **3** ([index](conjectures/_INDEX.md)) | **0** ([index](candidates/_INDEX.md)) | **0** (`no_formal_verification` holds) |
+
+<sub>Counts as of 2026-12-01; see [`data/`](data/) and the [Lean ledger](formalization/ledger/) for the live state.</sub>
+
+**Open work** — what remains for this lab:
+
+- [ ] **Navier–Stokes** — re-evaluate direction α (regularity for CMI (A)) in light of the OpenAI (C)/(D) claim; see [known-results §10](docs/problems/05-navier-stokes/known-results.md).
+- [ ] **P vs NP** — review whether the VP ≠ VNP techniques interact with bridge [B-001 (GCT)](bridges/B-001-gct-homological-circuit.md).
+- [ ] **Riemann / Yang–Mills** — candidate "humanising" or adversarial-audit projects on the released Lean artifacts (the statement-faithfulness question).
+- [ ] **Hodge, BSD** — not started.
+- [ ] First candidate (`PC-001`) — none has reached L1 yet.
+
+---
+
+## 🧭 How Work Flows Here
+
+```mermaid
+flowchart LR
+    H[Hypothesis] --> A[Attempt<br/>attempts/]
+    A -->|outcome label| R{Insight?}
+    R -->|no| F[Failure record<br/>kept as asset]
+    R -->|yes| C[Candidate<br/>candidates/]
+    C --> L1[L1 self-consistency] --> L2[L2 computational] --> L3[L3 Lean]
+    L3 --> L4[L4 adversarial] --> L5[L5 3+ experts] --> L6[L6 journal] --> L7[L7 two years]
+    A -.-> B[Bridges / Conjectures]
+    L7 --> P((CMI prize<br/>eligibility))
+```
+
+Every gate above is a decidable predicate in the
+[Lean ledger](docs/methodology/lean-ledger.md): a pull request that records
+a forbidden state does not build.
+
 ---
 
 ## Directory Guide
@@ -45,6 +132,7 @@ Status label definitions live in
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Conventions for human contributors |
 | [`docs/methodology/`](docs/methodology/) | Proof pipeline, verification protocol, failure criteria |
 | [`docs/problems/`](docs/problems/) | Per-problem statements, equivalent forms, prior results, failed approaches |
+| [`docs/external-claims/`](docs/external-claims/README.md) | Tracker of external (2026) AI-assisted claims, with primary links and verification status |
 | [`schemas/`](schemas/) | All metadata YAML schemas (single source of truth for validation) |
 | [`attempts/`](attempts/) | Per-attempt artifacts (transcripts are immutable after merge) |
 | [`candidates/`](candidates/) | Formal proof candidates (lemmas, gaps, attack records) |
