@@ -15,4 +15,4 @@ transitions to `active`.
   **The mass gap is explicitly out of scope**, so the CMI problem remains
   open. Not peer reviewed.
 
-Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.3.
+Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.3. Analysis and critique: [`../../external-claims/ym-openai-2026.md`](../../external-claims/ym-openai-2026.md).

@@ -120,7 +120,7 @@ Lean artifacts and none peer reviewed as of 2026-12-01:
   (Claude / Anthropic, 2026-11-30) — asymptotic, impractical; unrelated to
   P vs NP or BQP vs P.
 
-Details, links and caveats: [`../../external-claims/README.md`](../../external-claims/README.md) §3.4.
+Details, links and caveats: [`../../external-claims/README.md`](../../external-claims/README.md) §3.4. Analysis and critique: [`../../external-claims/p-vs-np-neighbourhood-2026.md`](../../external-claims/p-vs-np-neighbourhood-2026.md).
 
 
 ## References (Canonical Set)

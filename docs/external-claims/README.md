@@ -18,6 +18,21 @@
 
 ---
 
+## 0. In-depth analyses
+
+Each major claim has a dedicated analysis covering the exact statement,
+how it compares with the official CMI text, the method, a critique, and
+what it means for this lab:
+
+| Analysis | Problem | One-line verdict |
+|---|---|---|
+| [**Riemann Hypothesis — Alpöge with Claude**](rh-alpoge-claude-2026.md) | 02 | An arithmetic, Stepanov-type strategy built on a released Lean development. The key inequality (M) has no human proof yet, and no statement audit has been published. |
+| [**Navier–Stokes — OpenAI**](ns-openai-2026.md) | 05 | The theorem matches official (C)/(D) exactly, so if correct it resolves the problem as posed. It is not yet validated, the unforced (A)/(B) stay open, and provenance is disputed. |
+| [**Yang–Mills — OpenAI / Gross group**](ym-openai-2026.md) | 04 | A Wightman-type construction for every compact simple G, if correct. There is no mass gap, so the Millennium problem stays open. |
+| [**P vs NP neighbourhood — VP ≠ VNP, ETH, lattices**](p-vs-np-neighbourhood-2026.md) | 03 | Three significant results, none about P vs NP. The viral "P = NP / RSA broken" stories are false. |
+
+---
+
 ## 1. At a glance
 
 | Problem / question | Claim | Who | Date | Machine-checked? | Human review | Settles the CMI problem? |
@@ -29,7 +44,7 @@
 | **04 Yang–Mills** | Existence of pure 4D Yang–Mills (**not** the mass gap) | OpenAI; assessed by a group led by D. Gross | 2026-10-26 / 2026-11-10 | Lean archive public | Committee assessment (OpenAI-convened) | **No — mass gap untouched** |
 | **03 P vs NP** | — none — | — | — | — | — | **Open** |
 | 03 (neighbour) | VP ≠ VNP (Valiant's algebraic conjecture) | Claude (Anthropic) | 2026-11-23 | Lean (`formal-math/vp-vnp`), independent rebuild | Not peer reviewed | No — algebraic analogue only |
-| 03 (neighbour) | ETH is false (deterministic k-SAT counting faster than ETH allows) | Claude (Anthropic); separately OpenAI | 2026-10/11 | Lean | Not peer reviewed | No — does **not** imply P = NP |
+| 03 (neighbour) | ETH is false (deterministic k-SAT counting faster than ETH allows) | Claude (Anthropic); separately OpenAI | 2026-10-26 (OpenAI); Anthropic undated | Lean | Not peer reviewed | No — does **not** imply P = NP |
 | 03 (neighbour) | Quasi-polynomial *quantum* algorithm for low-rank module lattices (ML-KEM / ML-DSA asymptotics) | Claude (Anthropic) | 2026-11-30 | Lean (`formal-math/lattices`) | CIRG assessment; Aaronson commentary | No — and "galactic", not practical |
 | **06 Hodge** | — none — | — | — | — | — | **Open** |
 | **07 Birch–Swinnerton-Dyer** | — none — | — | — | — | — | **Open** |
@@ -122,8 +137,10 @@ that we could not trace to a primary source.
   - Euler paper: <https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf>
   - Lean: <https://github.com/openai/NavierStokesAndEuler>
 - **Status.** Awaiting independent validation; not peer reviewed.
-- **What it does not show.** Statements **(A)/(B)** (smoothness for the
-  *unforced* problem) remain open either way. Commentators note the forced
+- **What it does not show.** Official statements **(A)/(B)** (smoothness
+  for the *unforced* problem) remain open either way. This repository
+  uses different internal labels; see the erratum in
+  [`../problems/05-navier-stokes/statement.md`](../problems/05-navier-stokes/statement.md). Commentators note the forced
   setting is the less natural one physically, although it is part of the
   official CMI formulation.
 - **Related / priority dispute.** Alpöge, Buckmaster and co-authors
@@ -220,7 +237,40 @@ What the 2026 claims have in common, and what it means for our pipeline
 
 ---
 
-## 5. Maintenance
+## 5. Cross-cutting critique
+
+The four analyses share a pattern that matters more than any single
+claim:
+
+1. **Formal-first, understanding-later.** RH and YM were released as Lean
+   artifacts *before* any human-readable proof. NS and the P vs NP
+   neighbours came with papers. Lean moves the burden of trust onto
+   **statement faithfulness** and **definition auditing**, which are
+   human tasks and are under-resourced in every case.
+2. **Reviewers close to the claimants.** The Yang–Mills reviewers were
+   convened by OpenAI. The RH exposition is written with AI co-authors.
+   Independent rebuilds, such as the VP ≠ VNP replay, are the exception.
+3. **Credit is unsettled.** The NS case has a public priority dispute,
+   and every case raises the question of how AI contributions count
+   under prize rules written for people.
+4. **Claims are routinely stretched.** VP ≠ VNP was reported as
+   "P vs NP", YM existence as "Yang–Mills solved", forced NS blowup as
+   either "trivial" or "the Millennium problem". The fix is always to
+   **compare the theorem with the official text line by line**, as each
+   analysis does.
+5. **Commercial timing.** Announcements clustered around corporate
+   events. That does not bear on correctness, but it raises the value of
+   independent verification.
+
+**For this lab:** our comparative advantage is no longer "an AI that
+attempts proofs". It is **auditing**: the L1–L7 ladder, adversarial
+attacks, statement-faithfulness checks, and failure records. The
+concrete next attempts suggested in each analysis's final section are
+audits of these external artifacts.
+
+---
+
+## 6. Maintenance
 
 - Update the snapshot date at the top whenever an entry changes.
 - Prefer primary sources (papers, repositories, official statements) over

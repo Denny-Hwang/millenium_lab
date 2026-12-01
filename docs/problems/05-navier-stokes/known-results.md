@@ -131,7 +131,9 @@ in the literature. Organized chronologically within thematic groups.
   ([post](https://openai.com/index/navier-stokes-solution/),
   [Lean](https://github.com/openai/NavierStokesAndEuler)), 2026-09-08.
   Awaiting independent validation; OpenAI does not intend to claim the
-  prize. **(A)/(B) (unforced smoothness) remain open either way.**
+  prize. **Official (A)/(B) (unforced smoothness) remain open either
+  way.** Note that this repository's internal labels differ from
+  Fefferman's; see the erratum in [`statement.md`](statement.md).
 - **[Alpöge–Buckmaster et al. 2026]** Forced blowup for IPM, Boussinesq
   and 3D Euler; hypo-dissipative NS announced, unreleased
   ([statement](https://cims.nyu.edu/~tristanb/statement.pdf)).
@@ -141,7 +143,7 @@ in the literature. Organized chronologically within thematic groups.
   open. TODO: a maintainer decides whether to re-evaluate the direction
   in `Ledger/Plan.lean` and `status.md`.
 
-Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.2.
+Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.2. Analysis and critique: [`../../external-claims/ns-openai-2026.md`](../../external-claims/ns-openai-2026.md).
 
 
 ## Open conditional implications

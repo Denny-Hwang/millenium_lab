@@ -20,4 +20,4 @@ transitions to `active`.
   ([arXiv:2608.13637](https://arxiv.org/abs/2608.13637), Lean in
   `anthropics/formal-math/zeta23`).
 
-Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.1.
+Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.1. Analysis and critique: [`../../external-claims/rh-alpoge-claude-2026.md`](../../external-claims/rh-alpoge-claude-2026.md).
