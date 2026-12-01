@@ -42,6 +42,28 @@ A solution to the CMI problem resolves *one* of the following:
 
 The CMI prize is awarded for resolving *any one* of (A)–(D).
 
+> **Erratum (2026-12-01) — label mismatch with Fefferman.** The four
+> items above use this repository's **internal** labels, which differ
+> from the official description (Fefferman 2000, p. 2). In the
+> official text, (A) and (B) are the *regularity* statements on ℝ³ and
+> ℝ³/ℤ³ with **f ≡ 0**, and (C) and (D) are the *breakdown* statements on
+> ℝ³ and ℝ³/ℤ³, in which a **smooth external force f** (decaying, or
+> periodic) may be chosen along with u₀. The internal labels are kept
+> because merged attempts, frozen transcripts and the Lean ledger use
+> them. Any statement about prize eligibility must be translated with
+> this table:
+>
+> | Internal label | Content (as above) | Official label | Note |
+> |---|---|---|---|
+> | (A) | regularity on ℝ³, f ≡ 0 | **(A)** | identical |
+> | (C) | regularity on 𝕋³, f ≡ 0 | **(B)** | relabelled |
+> | (B) | unforced breakdown on ℝ³ | implies **(C)** | official (C) allows a smooth force, so it is weaker |
+> | (D) | unforced breakdown on 𝕋³ | implies **(D)** | official (D) allows a smooth periodic force, so it is weaker |
+>
+> Consequence: a **forced** blowup, such as OpenAI's 2026 claim, resolves
+> official (C)/(D) without touching any of the internal items (A)–(D).
+> See [`../../external-claims/ns-openai-2026.md`](../../external-claims/ns-openai-2026.md).
+
 Standard scaling symmetry: if $u(x, t)$ is a solution then so is
 $u_\lambda(x, t) := \lambda \, u(\lambda x, \lambda^2 t)$. The energy
 $\int |u|^2 \, dx$ scales as $\lambda^{-1}$ and is *supercritical*

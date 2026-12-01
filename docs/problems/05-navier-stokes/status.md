@@ -13,6 +13,7 @@ last_updated: 2026-05-26
 | 2026-04-27 | not-started | Registered during initial repository scaffolding. |
 | 2026-05-26 | active | First attempts merged (A001 P01 panel; A002 critical-norm ladder; A003 P02 bridge B-003; A004 P02 bridge B-004). Status formally lifted from `not-started` to `active`. |
 | 2026-05-26 | active (direction-committed) | A005 program-level direction commitment: pursuing **(α) global regularity** for CMI (A)/(C), targeting an $L^\infty_t L^3$ bound via **bridge B-003 / transformation T1** (BMO$^{-1} \to L^3$ along-flow). Falsifiable 3-attempt pivot trigger set for A006–A008. |
+| 2026-12-01 | active (unchanged) | External event recorded, no direction change: OpenAI's forced-blowup claim (official CMI (C)/(D), 2026-09-08) is analysed in `docs/external-claims/ns-openai-2026.md`. Label erratum added to `statement.md`: the internal labels (A)/(C) used below correspond to official (A)/(B). TODO: maintainer review of direction α. |
 
 ## Active program details (as of 2026-05-26)
 
