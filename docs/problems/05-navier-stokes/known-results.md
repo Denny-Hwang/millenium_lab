@@ -123,6 +123,27 @@ in the literature. Organized chronologically within thematic groups.
 
 ---
 
+## 10. 2026 AI-assisted claims (external, unverified)
+
+- **[OpenAI 2026]** Claimed finite-time blowup with smooth forcing and
+  finite energy — CMI statements **(C)** and **(D)** — produced by a
+  ~10,000-agent system and formalized in Lean
+  ([post](https://openai.com/index/navier-stokes-solution/),
+  [Lean](https://github.com/openai/NavierStokesAndEuler)), 2026-09-08.
+  Awaiting independent validation; OpenAI does not intend to claim the
+  prize. **(A)/(B) (unforced smoothness) remain open either way.**
+- **[Alpöge–Buckmaster et al. 2026]** Forced blowup for IPM, Boussinesq
+  and 3D Euler; hypo-dissipative NS announced, unreleased
+  ([statement](https://cims.nyu.edu/~tristanb/statement.pdf)).
+- **Relevance to our program.** Our direction (α, global regularity for
+  CMI (A)) is not logically refuted by a forced blowup. If (C)/(D) are
+  accepted, the prize question is closed but (A) stays mathematically
+  open. TODO: a maintainer decides whether to re-evaluate the direction
+  in `Ledger/Plan.lean` and `status.md`.
+
+Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.2.
+
+
 ## Open conditional implications
 
 | Hypothesis | Implies |

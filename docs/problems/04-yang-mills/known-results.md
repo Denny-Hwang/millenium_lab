@@ -6,3 +6,13 @@
 
 This file is a placeholder. It will be filled in when the target problem
 transitions to `active`.
+
+## 2026 AI-assisted claims (external, unverified)
+
+- **OpenAI, 2026-10-26; Gross group assessment, 2026-11-10** — existence
+  of pure 4D Yang–Mills, Lean archive
+  [yang-mills-group/OpenAI-YM-20261028](https://github.com/yang-mills-group/OpenAI-YM-20261028).
+  **The mass gap is explicitly out of scope**, so the CMI problem remains
+  open. Not peer reviewed.
+
+Full entry: [`../../external-claims/README.md`](../../external-claims/README.md) §3.3.
