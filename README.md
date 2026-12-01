@@ -29,17 +29,62 @@ What the outside world has claimed, and whether it settles the official
 Clay statement. Details, primary links and caveats:
 [**docs/external-claims**](docs/external-claims/README.md).
 
-| | Problem | Clay (official) | Strongest 2026 AI-assisted claim | Settles CMI problem? |
-|:-:|---|:-:|---|:-:|
-| ✅ | [Poincaré Conjecture](docs/problems/01-poincare/) | **Solved** (Perelman 2003) | — | ✅ Yes (prize 2010) |
-| 🟠 | [Riemann Hypothesis](docs/problems/02-riemann/) | Active | Alpöge with Claude — full proof claimed, **Lean only** ([note](https://alpo.ge/remark.pdf), [exposition draft](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf)) | ⏳ Claimed, unreviewed |
-| ⚪ | [P vs NP](docs/problems/03-p-vs-np/) | Active | None. Nearby: VP ≠ VNP, ETH false, quantum lattice algorithm — **not** P vs NP | ❌ Open |
-| 🟡 | [Yang–Mills & Mass Gap](docs/problems/04-yang-mills/) | Active | OpenAI — existence of 4D pure YM in Lean, assessed by Gross group; **mass gap out of scope** ([Lean](https://github.com/yang-mills-group/OpenAI-YM-20261028)) | ❌ Half only |
-| 🟠 | [Navier–Stokes](docs/problems/05-navier-stokes/) | Active | OpenAI — forced blowup, CMI (C)+(D), Lean ([post](https://openai.com/index/navier-stokes-solution/), [Lean](https://github.com/openai/NavierStokesAndEuler)) | ⏳ Claimed, unvalidated |
-| ⚪ | [Hodge Conjecture](docs/problems/06-hodge/) | Active | None | ❌ Open |
-| ⚪ | [Birch & Swinnerton-Dyer](docs/problems/07-bsd/) | Active | None | ❌ Open |
+| | Problem | Clay (official) | Strongest 2026 AI-assisted claim | Settles CMI problem? | Our critique |
+|:-:|---|:-:|---|:-:|:-:|
+| ✅ | [Poincaré Conjecture](docs/problems/01-poincare/) | **Solved** (Perelman 2003) | — | ✅ Yes (prize 2010) | — |
+| 🟠 | [Riemann Hypothesis](docs/problems/02-riemann/) | Active | Alpöge with Claude — full proof claimed, **Lean only** ([note](https://alpo.ge/remark.pdf), [exposition draft](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf)) | ⏳ Claimed, unreviewed | [📝 analysis](docs/external-claims/rh-alpoge-claude-2026.md) |
+| ⚪ | [P vs NP](docs/problems/03-p-vs-np/) | Active | None. Nearby: VP ≠ VNP, ETH false, quantum lattice algorithm — **not** P vs NP | ❌ Open | [📝 analysis](docs/external-claims/p-vs-np-neighbourhood-2026.md) |
+| 🟡 | [Yang–Mills & Mass Gap](docs/problems/04-yang-mills/) | Active | OpenAI — existence of 4D pure YM in Lean, assessed by Gross group; **mass gap out of scope** ([Lean](https://github.com/yang-mills-group/OpenAI-YM-20261028)) | ❌ Half only | [📝 analysis](docs/external-claims/ym-openai-2026.md) |
+| 🟠 | [Navier–Stokes](docs/problems/05-navier-stokes/) | Active | OpenAI — forced blowup, CMI (C)+(D), Lean ([post](https://openai.com/index/navier-stokes-solution/), [Lean](https://github.com/openai/NavierStokesAndEuler)) | ⏳ Claimed, unvalidated | [📝 analysis](docs/external-claims/ns-openai-2026.md) |
+| ⚪ | [Hodge Conjecture](docs/problems/06-hodge/) | Active | None | ❌ Open | — |
+| ⚪ | [Birch & Swinnerton-Dyer](docs/problems/07-bsd/) | Active | None | ❌ Open | — |
 
 ✅ officially solved · 🟠 full solution claimed, under scrutiny · 🟡 partial result claimed · ⚪ no credible claim
+
+### 🔎 What our critiques found
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🟠 Riemann Hypothesis** — [full analysis](docs/external-claims/rh-alpoge-claude-2026.md)
+
+- **Method:** a Stepanov-type argument in which *chained theta lifts* play the role of multiplicity. It amounts to Chebyshev's "divisibility ≤ size" with CM elliptic curves in place of n!.
+- **Strength:** it uses the Euler product, so it passes the Davenport–Heilbronn sanity check, and the x^{1/2+ε} it gives does not "prove too much".
+- **Gap:** the main inequality **(M)** exists only in Lean. No public audit shows that the Lean statement is Mathlib's `RiemannHypothesis`. The GRH extension has no exposition.
+
+</td>
+<td width="50%" valign="top">
+
+**🟠 Navier–Stokes** — [full analysis](docs/external-claims/ns-openai-2026.md)
+
+- **Method:** a self-similar slender vortex core plus amplified oscillatory pulses whose Reynolds stress makes the force smooth through the blowup time.
+- **Strength:** Theorem 1.1 matches Fefferman's official **(C)/(D)** line by line.
+- **Gap:** no independent validation yet. The force is engineered. The unforced (A)/(B) are untouched. There is a public priority dispute with Buckmaster–Alpöge, and the strategy traces to Córdoba–Martínez-Zoroa.
+- **Found in our repo:** our (A)–(D) labels differed from Fefferman's, so an [erratum](docs/problems/05-navier-stokes/statement.md) was added.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🟡 Yang–Mills** — [full analysis](docs/external-claims/ym-openai-2026.md)
+
+- A Wightman-type construction for every compact simple G, with a non-freeness test. It holds along subsequences and in a "selected phase".
+- **No mass gap**, and the reviewers were not independent of OpenAI.
+
+</td>
+<td valign="top">
+
+**⚪ P vs NP** — [full analysis](docs/external-claims/p-vs-np-neighbourhood-2026.md)
+
+- **VP ≠ VNP** is the algebraic analogue and the *weaker* direction (Bürgisser).
+- **ETH refuted**, but 2^{n/√log n} is still super-polynomial.
+- **Lattices:** quantum and "galactic". RSA is untouched.
+
+</td>
+</tr>
+</table>
 
 > [!IMPORTANT]
 > **Lean-checked ≠ solved.** A machine check confirms the proof of the
