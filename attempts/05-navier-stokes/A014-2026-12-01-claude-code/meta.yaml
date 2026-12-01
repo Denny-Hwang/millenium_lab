@@ -1,0 +1,79 @@
+# attempt meta — follows schemas/attempt-meta.schema.yaml.
+# scripts/new-attempt.sh fills in id/problem/date/model automatically.
+id: A014
+problem: 05-navier-stokes
+date: "2026-12-01"
+model: claude-code
+strategy: |
+  Audit track opened by the 2026-12-01 maintainer decision (keep (α), audit
+  the OpenAI claim, open (β) in parallel). Target: OpenAI's claimed
+  finite-time blowup with smooth forcing, official CMI (C)/(D) — internal
+  labels differ, see the statement.md erratum. P01 entry panel, then P07
+  (minor variant: external artifact as target) with six attack kinds. Two
+  reproducible artifacts: a normalized diff of the Lean challenge statement
+  against its declared third-party upstream, and an exact
+  necessary-condition check of the paper's blowup scalings. Out of scope:
+  building the claimants' Lean project, checking their proof, any L3 claim.
+duration_minutes: 90
+outcome: partial-insight
+verification_status:
+  L1: pass
+  L2: pass
+  L3: n/a
+  L4: n/a
+  L5: n/a
+  L6: n/a
+  L7: n/a
+key_insights:
+  - "OpenAI's Comparator challenge for (C)/(D) is textually identical, after normalization, to DeepMind Formal Conjectures @ 8bf45ed — a third-party statement that predates the claim (artifacts/statement_diff.py, exit 0)."
+  - "Clause-by-clause, the statement encodes Fefferman (C) and (D) (with the Clay pressure errata); junk values are guarded; nonexistence is ¬∃, so uniqueness is inside the formal proof."
+  - "The paper's §2.1 scalings pass 16/16 exact checks, including Leray, Prodi–Serrin endpoint, L³ blowup on the core, finite dissipation and CKN; the blowup is Type II (artifacts/scaling_audit.py, exit 0)."
+  - "Residual risks: elaboration of `∞` (C^∞ vs ω), inlined notation, and no Comparator run in this environment."
+claims:
+  - id: A014-K1
+    kind: finding
+    status: unformalized
+    formalizability: not-mathematical
+    statement: "OpenAI's Lean challenge statement for Navier–Stokes (C)/(D) is identical, after normalizing comments, attributes and notation scoping, to Google DeepMind's Formal Conjectures statement at commit 8bf45ed, written by a third party before the claim."
+  - id: A014-K2
+    kind: finding
+    status: unformalized
+    formalizability: mathlib-ready
+    statement: "That statement encodes Fefferman's (C) and (D) clause by clause (decay classes, smoothness on space × [0,∞), bounded energy, Clay pressure errata), with junk values guarded and nonexistence stated as ¬∃, so uniqueness is part of any proof of it."
+  - id: A014-K3
+    kind: proposition
+    status: unformalized
+    formalizability: needs-infrastructure
+    statement: "The blowup scalings of OpenAI's §2.1 (l_r ~ τ^{1/2}, l_z ~ τ^{1/2-h}, |u| ~ τ^{-1/2-h}, 0<h<1/100) satisfy the Leray rate, the Prodi–Serrin endpoint divergence, L³ blowup, finite dissipation and the CKN lower bound, and describe a Type II singularity."
+  - id: A014-K4
+    kind: open-question
+    status: unformalized
+    formalizability: mathlib-ready
+    statement: "Confirm by elaboration that `∞` in the challenge's ContDiffOn denotes C^∞ rather than analyticity, that the inlined ℝ^n notation matches upstream, and that Comparator with nanoda accepts the solution at a pinned commit."
+  - id: A014-K5
+    kind: methodological
+    status: unformalized
+    formalizability: not-mathematical
+    statement: "Third-party statement provenance plus normalized diff plus clause-by-clause review plus an exact necessary-condition check is a trust-free audit pattern for external Lean-backed claims, reusable for the RH and YM claims."
+follow_ups:
+  - "Run Comparator + nanoda on openai/NavierStokesAndEuler at a pinned commit and close K4."
+  - "Apply the K5 pattern to the Alpöge–Claude RH Lean development and the YM ChallengeSpec."
+  - "Feed the Type II scalings (K3) into A015 (β track)."
+references:
+  - kind: web
+    ref: "docs/external-claims/ns-openai-2026.md"
+  - kind: web
+    ref: "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+  - kind: web
+    ref: "https://github.com/openai/NavierStokesAndEuler"
+  - kind: web
+    ref: "https://github.com/google-deepmind/formal-conjectures/blob/8bf45ed70d48b2b2a501de9c00b26bfa38c573ee/FormalConjectures/Millenium/NavierStokes.lean"
+  - kind: paper
+    ref: "Fefferman, Existence and smoothness of the Navier-Stokes equation, Clay Mathematics Institute, 2000."
+  - kind: paper
+    ref: "Caffarelli, Kohn, Nirenberg, Partial regularity of suitable weak solutions of the Navier-Stokes equations, CPAM 35 (1982) 771-831."
+  - kind: paper
+    ref: "Escauriaza, Seregin, Šverák, Russian Math. Surveys 58 (2003) 211-250."
+  - kind: paper
+    ref: "Seregin, A certain necessary condition of potential blow up for Navier-Stokes equations, CMP 312 (2012) 833-845."
+novel_bridges: []

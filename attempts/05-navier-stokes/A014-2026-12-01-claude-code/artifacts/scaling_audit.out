@@ -1,0 +1,18 @@
+PASS  core volume = tau^(3/2 - h)                  exp 3/2 - 1h
+PASS  core kinetic energy = tau^(1/2 - 3h) -> 0    exp 1/2 - 3h
+PASS  Re_theta = tau^(-h) -> infinity              exp 0 - 1h
+PASS  Re_r = O(1)                                  exp 0
+PASS  rate |u_r|/l_r = tau^(-1)                    exp -1
+PASS  rate |u_z|/l_z = tau^(-1)                    exp -1
+PASS  rate nu/l_r^2 = tau^(-1)                     exp -1
+PASS  axial/radial diffusion = tau^(2h) -> 0       exp 0 + 2h
+PASS  Leray lower bound ||u||_inf >~ tau^(-1/2)    exp -1/2 - 1h
+PASS  int ||u||_inf^2 dt diverges                  integrand exp -1 - 2h
+PASS  ||u||_L3^3 on core -> infinity               exp 0 - 4h
+PASS  Type II (|u| l_r -> infinity)                exp 0 - 1h
+PASS  int ||grad u||_2^2 dt converges              integrand exp -1/2 - 3h
+PASS  CKN local quantity does not -> 0 (must not)  exp 0 - 2h
+PASS  slender core l_r/l_z -> 0                    exp 0 + 1h
+PASS  l_z -> 0                                     exp 1/2 - 1h
+
+16/16 checks passed for every h in (0, 1/100).

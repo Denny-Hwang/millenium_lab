@@ -1,0 +1,24 @@
+sha256 f446284f2aa54375f558c263a580b34e2e7bc9f44a28829637199cc72257d25d  up.lean
+sha256 0cd193b8d5cbd0266e6e2f72e68dd5abcdcf2430ebd435dd9289737e9aa7da61  chal.lean
+IDENTICAL      ForceCondition
+IDENTICAL      ForceConditionDecay
+IDENTICAL      ForceConditionPeriodic
+IDENTICAL      InitialVelocityCondition
+IDENTICAL      InitialVelocityConditionDecay
+IDENTICAL      InitialVelocityConditionPeriodic
+IDENTICAL      IsOnePeriodic
+IDENTICAL      NavierStokesExistenceAndSmoothness
+IDENTICAL      NavierStokesExistenceAndSmoothnessPeriodic
+IDENTICAL      NavierStokesExistenceAndSmoothnessRn
+IDENTICAL      divergence
+IDENTICAL      divergence_add
+IDENTICAL      divergence_const
+IDENTICAL      divergence_of_not_differentiableAt
+IDENTICAL      divergence_smul
+IDENTICAL      divergence_zero
+IDENTICAL      navier_stokes_breakdown_R3
+IDENTICAL      navier_stokes_breakdown_periodic
+UPSTREAM-ONLY  navier_stokes_existence_and_smoothness_R3
+UPSTREAM-ONLY  navier_stokes_existence_and_smoothness_periodic
+
+verdict: statement identical to upstream (C)/(D)
