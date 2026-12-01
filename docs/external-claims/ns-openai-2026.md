@@ -123,7 +123,12 @@ From §2–§3 of the paper:
 
 1. **No independent validation yet.** Three months after release, no
    published referee report or independent audit of the Lean challenge
-   statements was found. "Lean-verified" covers the proof. It does not
+   statements was found. *Update (2026-12-01):* this lab's audit
+   [A014](../../attempts/05-navier-stokes/A014-2026-12-01-claude-code/result.md)
+   found that the challenge file is textually identical to Google
+   DeepMind's earlier third-party Formal Conjectures statement of (C)/(D),
+   and that it matches Fefferman clause by clause. The proof itself was not
+   re-checked. "Lean-verified" covers the proof. It does not
    cover the faithfulness of the definitions: the function spaces, "smooth
    on ℝ³ × [0, ∞)", and the energy bound.
 2. **The force is engineered.** f is built from the solution. It is
@@ -179,6 +184,9 @@ belongs, by both parties' citations, to **Córdoba and Martínez-Zoroa**.
   (A), not as a prize route. Charter §2 says the prize is a byproduct, so
   this does not by itself justify dormancy. *A maintainer decision is
   needed* in `Ledger/Plan.lean` / `status.md`.
+- **Decision (2026-12-01).** Keep (α), add the audit (A014), and run (β)
+  in parallel (A015). (β) reduces internal (B) to the stability of this
+  template from u(t₀), with the go/no-go criterion c* < 3/2 + h.
 - **Relevance to the β route.** Our pivot plan names (β) blowup via B-004
   / T3 (Hou–Luo type). The OpenAI construction, with self-similar core
   plus amplified oscillations supplying stress, is a concrete new

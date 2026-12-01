@@ -122,7 +122,7 @@ timeline
 | 02 | Riemann Hypothesis | not-started | — | — |
 | 03 | P vs NP | active | — | A012 (2026-07-04) |
 | 04 | Yang–Mills Existence and Mass Gap | not-started | — | — |
-| 05 | Navier–Stokes Existence and Smoothness | active | — | A013 (2026-06-30) |
+| 05 | Navier–Stokes Existence and Smoothness | active | — | A015 (2026-12-01) |
 | 06 | Hodge Conjecture | not-started | — | — |
 | 07 | Birch and Swinnerton-Dyer Conjecture | not-started | — | — |
 
@@ -133,13 +133,17 @@ Status label definitions live in
 
 | 🧪 Attempts | 🌉 Bridges | 💡 Conjectures | 📜 Candidates | ✔️ L3+ verified |
 |:-:|:-:|:-:|:-:|:-:|
-| **25** ([P vs NP](attempts/03-p-vs-np/) 12 · [Navier–Stokes](attempts/05-navier-stokes/) 13) | **4** ([index](bridges/_INDEX.md)) | **3** ([index](conjectures/_INDEX.md)) | **0** ([index](candidates/_INDEX.md)) | **0** (`no_formal_verification` holds) |
+| **27** ([P vs NP](attempts/03-p-vs-np/) 12 · [Navier–Stokes](attempts/05-navier-stokes/) 15) | **4** ([index](bridges/_INDEX.md)) | **3** ([index](conjectures/_INDEX.md)) | **0** ([index](candidates/_INDEX.md)) | **0** (`no_formal_verification` holds) |
 
 <sub>Counts as of 2026-12-01; see [`data/`](data/) and the [Lean ledger](formalization/ledger/) for the live state.</sub>
 
 **Open work** — what remains for this lab:
 
-- [ ] **Navier–Stokes** — re-evaluate direction α (regularity for CMI (A)) in light of the OpenAI (C)/(D) claim; see [known-results §10](docs/problems/05-navier-stokes/known-results.md).
+- [x] **Navier–Stokes direction decided (2026-12-01)** — three tracks run in parallel ([status](docs/problems/05-navier-stokes/status.md)):
+  - **(α)** regularity, primary: B-004/T2, milestone 1 next.
+  - **audit** [A014](attempts/05-navier-stokes/A014-2026-12-01-claude-code/result.md): OpenAI's Lean statement is identical to DeepMind's third-party (C)/(D), and 16/16 scaling checks pass.
+  - **(β)** unforced blowup [A015](attempts/05-navier-stokes/A015-2026-12-01-claude-code/result.md): reduced to stability of OpenAI's template, with go/no-go criterion c* < 3/2 + h.
+- [ ] **Navier–Stokes** — run Comparator + nanoda on the OpenAI Lean (A014 K4); estimate c* for β (literature pass, then the CFD falsifier).
 - [ ] **P vs NP** — review whether the VP ≠ VNP techniques interact with bridge [B-001 (GCT)](bridges/B-001-gct-homological-circuit.md).
 - [ ] **Riemann / Yang–Mills** — candidate "humanising" or adversarial-audit projects on the released Lean artifacts (the statement-faithfulness question).
 - [ ] **Hodge, BSD** — not started.
